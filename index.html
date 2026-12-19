@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>حجز مناقشة المشروع النهائي | جامعة الأقصى</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="data.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap brand">
+        <span class="calendar" aria-hidden="true"></span>
+        <div>
+          <h1>مناقشة المشاريع النهائية</h1>
+          <p>جامعة الأقصى · قسم نظم المعلومات الإدارية</p>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <!-- يمكن العودة إلى أي مرحلة سابقة -->
+      <nav aria-label="مراحل الحجز">
+        <button>المساق</button><button>المحاضر</button><button>اليوم</button
+        ><button>الموعد</button>
+      </nav>
+      <section class="panel">
+        <h2 id="title" tabindex="-1"></h2>
+        <p id="context"></p>
+        <div id="choices"></div>
+        <!-- تتشارك الفترات والنموذج المرحلة الأخيرة -->
+        <div id="booking" hidden>
+          <section>
+            <div class="row">
+              <h3>الفترات الزمنية</h3>
+              <span id="duration"></span>
+            </div>
+            <div id="slots"></div>
+            <div class="legend">
+              <span>متاحة</span><span>محجوزة</span><span>محددة</span>
+            </div>
+          </section>
+          <aside>
+            <div id="hint">
+              <div class="clock" aria-hidden="true"></div>
+              <h3>اختر فترة متاحة</h3>
+              <p>سيظهر هنا نموذج بيانات الطالب.</p>
+            </div>
+            <form id="student" novalidate hidden>
+              <h3>بيانات الطالب</h3>
+              <div class="row summary">
+                الموعد المختار <bdi id="chosen"></bdi>
+              </div>
+              <label for="fullName">الاسم الكامل</label>
+              <input
+                id="fullName"
+                required
+                minlength="3"
+                maxlength="100"
+                pattern="[ء-غف-يA-Za-z ]+"
+                autocomplete="name"
+                aria-describedby="fullNameError"
+              /><small id="fullNameError"></small>
+              <label for="number">الرقم الجامعي</label>
+              <input
+                id="number"
+                required
+                inputmode="numeric"
+                pattern="[0-9]{10}"
+                maxlength="10"
+                placeholder="10 أرقام"
+                aria-describedby="numberError"
+              /><small id="numberError"></small>
+              <label for="email">البريد الإلكتروني</label>
+              <input
+                id="email"
+                type="email"
+                required
+                maxlength="100"
+                dir="ltr"
+                autocomplete="email"
+                aria-describedby="emailError"
+              /><small id="emailError"></small>
+              <label for="project">عنوان المشروع</label>
+              <input
+                id="project"
+                required
+                minlength="5"
+                maxlength="100"
+                aria-describedby="projectError"
+              /><small id="projectError"></small>
+              <button class="primary">تأكيد الحجز</button>
+            </form>
+            <section id="success" role="status" hidden>
+              <strong>✓</strong>
+              <h3>تم تأكيد الحجز بنجاح</h3>
+              <p id="receipt"></p>
+              <button id="again" class="primary">حجز موعد آخر</button>
+            </section>
+          </aside>
+        </div>
+        <p id="alert" role="alert"></p>
+        <button id="back" hidden></button>
+      </section>
+    </main>
+    <footer>تطبيق تدريبي · تُحفظ الحجوزات في هذا المتصفح فقط</footer>
+  </body>
+</html>
